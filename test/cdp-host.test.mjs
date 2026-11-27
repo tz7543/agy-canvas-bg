@@ -454,8 +454,8 @@ test('startCdpHost prioritizes active theme slot in separate pairing and uses fa
     await host.ready;
     assert.equal(host.getStatus().connected, false);
 
-    // Wait up to 1500ms for the fast startup ramp (300ms/500ms) to connect well before 4000ms
-    while (!host.getStatus().connected && Date.now() - hostStartedMs < 1500) {
+    // Wait up to 1500ms for the fast startup ramp (300ms/500ms) and initial active-first slot push to finish
+    while ((!host.getStatus().connected || !lightCalls.includes('commit:dark')) && Date.now() - hostStartedMs < 1500) {
       await new Promise(r => setTimeout(r, 40));
     }
     clearTimeout(delayWriteTimer);
