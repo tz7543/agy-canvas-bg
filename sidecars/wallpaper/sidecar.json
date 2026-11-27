@@ -1,0 +1,23 @@
+{
+  "command": "node",
+  "args": [
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Canvas Wallpaper",
+  "description": "Configure custom canvas wallpapers, procedural ambient themes, library rotation, per-workspace bindings, and readability tuning for Antigravity 2.0.",
+  "has_web_ui": true,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  },
+  "ui_config": {
+    "display_name": "Canvas Wallpaper",
+    "views": [
+      {
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "title": "Canvas Wallpaper"
+      }
+    ]
+  }
+}

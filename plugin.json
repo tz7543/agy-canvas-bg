@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-canvas-bg",
+  "displayName": "Canvas Wallpaper",
+  "version": "1.0.0",
+  "description": "Zero-occlusion custom wallpapers and procedural ambient backgrounds for the Antigravity 2.0 conversation canvas, with independent dark/light tuning, cover & watermark modes, library rotation, per-workspace bindings, and 9 UI languages.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Canvas Wallpaper settings pane",
+    "Switch the conversation canvas to right-side watermark art or ambient aurora",
+    "Inspect Canvas Wallpaper diagnostics and Antigravity debug port status"
+  ],
+  "author": {
+    "name": "tz7543",
+    "url": "https://github.com/tz7543"
+  },
+  "homepage": "https://github.com/tz7543/agy-canvas-bg",
+  "repository": "https://github.com/tz7543/agy-canvas-bg",
+  "license": "MIT",
+  "keywords": [
+    "wallpaper",
+    "background",
+    "canvas",
+    "theme",
+    "ambient"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "agy-canvas-bg",
+  "version": "1.0.0",
+  "description": "Zero-occlusion custom wallpapers and procedural ambient backgrounds for the Antigravity 2.0 conversation canvas.",
+  "license": "MIT",
+  "author": {
+    "name": "tz7543",
+    "url": "https://github.com/tz7543"
+  },
+  "homepage": "https://github.com/tz7543/agy-canvas-bg#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tz7543/agy-canvas-bg.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tz7543/agy-canvas-bg/issues"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "check": "node --check sidecars/wallpaper/main.mjs lib/*.mjs lib/web-ui/*.mjs lib/locales/*.mjs lib/renderer-bg.js lib/web-ui/client.js",
+    "test": "node --test test/*.test.mjs"
+  }
+}

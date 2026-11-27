@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to **Canvas Wallpaper (`agy-canvas-bg`)** are documented in this file.
+
+## [1.0.0] - 2026-11-27
+
+Initial public release of **Canvas Wallpaper (`agy-canvas-bg`)** for **Antigravity 2.0**.
+
+### Added
+- **Zero-Occlusion Conversation Canvas Renderer (`lib/renderer-bg.js`)**: Targets only `[data-testid="conversation-view"]` (and empty new-conversation canvases) with `isolation: isolate`, solid protection for interactive surfaces (`agent-input-box`, `user-message-bubble`, `pre`/`code`, `.xterm`, menus, dialogs), `agy-powertools` isolation guards, viewport-anchored positioning, and automatic composer top fade-strip / upward-shadow cleanup with clean restore on disable.
+- **Custom Raster Wallpapers & Smart Auto-Tone (`lib/images.mjs`, `lib/web-ui/`)**: Upload PNG, JPEG, WebP, GIF, or AVIF images (up to 8 MB, strict magic-byte validation rejecting SVG/HTML), `shared` or `separate` Dark/Light slot pairing, client-side downscaling, and one-click luminance/dark-ratio Auto-Tune.
+- **Ask AI with Screenshot (`lib/ai-tuner.mjs`, `lib/cdp-host.mjs`)**: One-click **Open AI Tune Chat** in image mode captures a live CDP canvas screenshot (`ai-snapshots/canvas-latest.png`) and opens a new Antigravity conversation via the local `ConversationService` prefilled with a fast-path tuning prompt, wallpaper path, and current visual snapshot.
+- **Procedural Ambient Themes (`lib/ambient.mjs`)**: Zero-image pure CSS and static geometric SVG patterns (`aurora-mesh`, `dot-matrix`, `blueprint-grid`, `soft-grain`, `radial-glow`) with theme accent sync, custom primary/secondary colors, scale, and opacity.
+- **Cover & Watermark Modes with Independent Dark/Light Tuning**: Full-canvas `cover` mode or 6-anchor `watermark` side/corner art (`right-side`, `left-side`, `bottom-right`, `bottom-left`, `top-right`, `top-left`) with size and feathering controls, independent Dark/Light readability profiles, safety visibility caps (unlockable), 2D focal-point crosshair, zoom scale (`100–200%`), horizontal flip (`flipX`), blend modes, center veil, and reading backdrop.
+- **Surface Material, Edge Vignette & Scoped Custom CSS**: Opt-in translucent card material (`cardOpacity`, `cardBlur`) reverted automatically under `forced-colors: active`, `readingStyle` (`halo`, `card`, `none`), `textShadow` (`off`, `subtle`, `crisp`), `edgeVignette`, and up to 8 KB of sanitized user CSS cleanly unloaded when disabled.
+- **Animation Power Guard**: Automatic static first-frame fallback for animated GIF/WebP wallpapers when the window blurs, tab hides, or `prefers-reduced-motion` is enabled.
+- **Wallpaper Library, Rotation & Workspaces**: Store up to 24 wallpapers with favorites, shuffle on demand, automatic rotation (`off`, `conversation`, `interval`, `daily`), 4 built-in presets (`anime-dark`, `anime-bright`, `side-art`, `subtle`), up to 20 custom presets, up to 30 per-workspace bindings, and sanitized Settings JSON / portable Theme Pack (`agy-canvas-bg-pack`) export and import.
+- **Passive Cross-Platform CDP Attachment & WSL2 Support (`lib/cdp-host.mjs`, `lib/paths.mjs`)**: Passively polls local `DevToolsActivePort` (including automatic Windows-host fallback under WSL2) without modifying binaries or restarting Antigravity, with chunked image transfer, fast startup polling ramp, active-theme-first slot sync, and diagnostic snapshot export (`diagnostics.json`).
+- **Low-Overhead Runtime Optimizations**: `statSync` (`mtimeMs`/`size`/`ino`) read caches for settings and image metadata, `250ms` debounced and subtree-pruned DOM scanning with bounded `parseRgb` cache and neutral `filter: none`, `ETag` / `304 Not Modified` Aux Pane image caching, hidden-tab poll pausing, and idle CDP write/sync skipping.
+- **9-Language Aux Pane UI & Structured Error Codes (`lib/locales/`, `lib/errors.mjs`)**: Auto-detect plus English, 繁體中文, 简体中文, 日本語, 한국어, Français, Deutsch, Español, and Русский, with localized coded errors and token-authenticated `127.0.0.1` Aux Pane endpoints.
+- **Open-Source Packaging, CI & Agent Skill**: `install.sh` / `install.ps1`, `uninstall.sh` / `uninstall.ps1`, opt-in `scripts/launch-with-debug.sh` / `.ps1`, `skills/canvas-wallpaper/SKILL.md`, `LICENSE` (MIT), `docs/INSTALL_AGENT.md`, `.gitignore`, GitHub Actions CI matrix (Linux/macOS/Windows × Node 22/24), and full Node test suite.
